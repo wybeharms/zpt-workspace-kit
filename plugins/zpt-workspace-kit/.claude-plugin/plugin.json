@@ -1,0 +1,12 @@
+{
+  "name": "zpt-workspace-kit",
+  "version": "4.1.0",
+  "displayName": "ZPT Workspace Kit",
+  "description": "A guided journey that builds or improves an agent-ready workspace. Made by ZPT Partners.",
+  "author": {
+    "name": "ZPT Partners",
+    "email": "wybe@zptpartners.com",
+    "url": "https://zptpartners.com"
+  },
+  "homepage": "https://zptpartners.com"
+}

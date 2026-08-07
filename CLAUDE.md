@@ -1,7 +1,7 @@
-# ZPT Kit plugin repo (generated)
+# ZPT Workspace Kit plugin repository
 
-This repository distributes the **ZPT Kit** by ZPT Partners as a Claude Code plugin. It is fully generated: the kit's source of truth lives in the private ZPT business repo (`zpt-business`, at `kits/zpt-kit/`), and the script `kits/scripts/publish-plugin.sh` there copies the kit into `plugin/skills/start/` here and pushes.
+This public repository distributes the ZPT Workspace Kit by ZPT Partners for Claude and Codex. The product source lives in the private ZPT Business repository at `kits/zpt-workspace-kit/`.
 
-Never hand-edit `plugin/skills/start/`: the next publish overwrites it. Kit development happens in the source repo, where the kit's own kit-development exception applies. A session opened in this repo should only ever be inspecting or re-publishing, never editing kit content.
+Never hand-edit files under `plugins/zpt-workspace-kit/skills/start/`. The publishing script in ZPT Business validates and replaces that directory. Manifest and marketplace changes belong here only when the public packaging itself changes.
 
-Install: `/plugin marketplace add wybeharms/zpt-kit`, then `/plugin install zpt-kit@zpt-partners`. Start it in any folder by saying "start the ZPT Kit" or with `/zpt-kit:start`. More at https://zptpartners.com.
+Installation lives in `installation.md`. More at https://zptpartners.com.

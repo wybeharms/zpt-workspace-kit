@@ -1,6 +1,6 @@
 # Key concepts (the agent teaches these as they come up)
 
-> Part of the **ZPT Kit** by ZPT Partners. The agent explains each idea below in plain language at the moment it becomes relevant: one 💡 at a time, with a small sketch in the chat where it helps, never a lecture. Never assume the person already knows any of this, and never explain what they clearly already know. Patterns specific to the improve path are marked **When improving:**.
+> Part of the **ZPT Workspace Kit** by ZPT Partners. The agent explains each idea below in plain language at the moment it becomes relevant: one 💡 at a time, with a small sketch in the chat where it helps, never a lecture. Never assume the person already knows any of this, and never explain what they clearly already know. Patterns specific to the improve path are marked **When improving:**.
 
 ## The ground floor: files and folders
 

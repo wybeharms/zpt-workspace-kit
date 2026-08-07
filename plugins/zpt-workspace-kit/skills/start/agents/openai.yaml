@@ -1,0 +1,4 @@
+interface:
+  display_name: "ZPT Workspace Kit"
+  short_description: "Build an agent-ready workspace"
+  default_prompt: "Use $start to build or improve an agent-ready workspace."

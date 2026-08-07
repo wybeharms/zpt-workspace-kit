@@ -1,0 +1,20 @@
+{
+  "name": "zpt-workspace",
+  "interface": {
+    "displayName": "ZPT Workspace"
+  },
+  "plugins": [
+    {
+      "name": "zpt-workspace-kit",
+      "source": {
+        "source": "local",
+        "path": "./plugins/zpt-workspace-kit"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

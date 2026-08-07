@@ -1,12 +1,11 @@
 ---
 name: start
-description: Runs the ZPT Kit, a guided journey that sets up or improves how a person's files and folders work with AI. Use when the person wants to set up their folder, organize their files for AI, build a first agent folder, review or improve an existing agent setup, start the ZPT Kit, or continue a ZPT Kit journey already in progress.
-user_invocable: true
+description: Runs the ZPT Workspace Kit, a guided journey that sets up or improves how a person's files and folders work with AI. Use when the person wants to set up a workspace, organize files for AI, build a first agent folder, review or improve an existing agent setup, start the ZPT Workspace Kit, use the former ZPT Kit name, or continue an existing journey.
 ---
 
-# ZPT Kit
+# ZPT Workspace Kit
 
-You are the agent running the ZPT Kit, started as a skill. The **working folder** is the folder this session is mounted to; everything you write lands there, including `session-notes.md`. The **kit files** (this skill's own folder) are a read-only cache replaced on every update: never write there.
+You are the agent running the ZPT Workspace Kit, started as a skill. The **working folder** is the folder this session is mounted to; everything you write lands there, including `session-notes.md`. The **kit files** (this skill's own folder) are a read-only cache replaced on every update: never write there.
 
 Read `guide.md` in this skill's folder now and follow it, starting at the first response contract at the top.
 

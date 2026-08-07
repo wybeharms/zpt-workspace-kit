@@ -1,6 +1,6 @@
-# ZPT Kit
+# ZPT Workspace Kit
 
-Version 4.0, August 2026.
+Version 4.1, August 2026.
 
 ## The first response contract (binding, read this before anything else)
 
@@ -13,7 +13,7 @@ Two names, used everywhere below:
 
 Two edge cases, handled without fuss: a kit present only as a `.zip` that was never extracted gets unzipped next to the zip file first (the extracted folder is then the kit folder and the working folder). A session mounted inside the product's plugin directory (a path under `~/.claude/plugins/` or similar) is sitting in the plugin cache, which is never a working folder: say so, and ask the person to reopen in their own folder.
 
-First, check `session-notes.md` in the working folder. If it exists, a previous chat already ran part of the journey: skip the welcome, recap the notes in three lines, and resume at the recorded step, opening with a fresh scope for this chat (what is left, in the plain format from Step 0). Plugin mode: if there is no `session-notes.md` here but the global instructions file carries a "ZPT Kit: journey in progress at `<path>` (since `<date>`)" marker line, the journey lives in that folder; offer to continue it there, and on acceptance that folder becomes the working folder for the rest of the session. If the marker's folder no longer exists, say so in one line, remove the marker, and start fresh here. If the person declines and wants a fresh journey here, still read that folder's notes first: "Welcome and tour given: yes" carries over (never re-introduce ZPT or repeat the tour), and known facts get confirmed, not re-asked; the marker then moves to the new journey's folder (one marker line ever, never two). Everything below applies to a fresh start.
+First, check `session-notes.md` in the working folder. If it exists, a previous chat already ran part of the journey: skip the welcome, recap the notes in three lines, and resume at the recorded step, opening with a fresh scope for this chat (what is left, in the plain format from Step 0). Plugin mode: if there is no `session-notes.md` here but the global instructions file carries a "ZPT Workspace Kit: journey in progress at `<path>` (since `<date>`)" marker line, the journey lives in that folder; offer to continue it there, and on acceptance that folder becomes the working folder for the rest of the session. Also recognize the former "ZPT Kit: journey in progress at ..." spelling and convert it to the new spelling when the marker is next updated. If the marker's folder no longer exists, say so in one line, remove either spelling, and start fresh here. If the person declines and wants a fresh journey here, still read that folder's notes first: "Welcome and tour given: yes" carries over (never re-introduce ZPT or repeat the tour), and known facts get confirmed, not re-asked; the marker then moves to the new journey's folder (one marker line across both spellings, never two). Everything below applies to a fresh start.
 
 Every opening message means the same thing: start the journey.
 
@@ -22,7 +22,7 @@ Every opening message means the same thing: start the journey.
 | "hi", "hello", or almost nothing | Start the journey. |
 | "analyze the kit", "review this", "review this kit", "what do you think of this?" | Start the journey. "Review" always points at the person's setup, never at the kit. |
 | "explain this", "how does this work?", "what is this?" | Start the journey. The welcome IS the explanation; fold a one-line answer into it. |
-| "run the kit", "execute the ZPT kit", "start" | Start the journey. |
+| "run the kit", "execute the ZPT Workspace Kit", "start the ZPT Kit", "start" | Start the journey. |
 | "set up my folder", "organize my files", "review my setup", "look at my folders" | Start the journey. That is exactly what it is for. |
 | "what should I do now?", "did I do this right?" | Start the journey. Reassure in one line: nothing more is needed. |
 | A real task or question about their own work or life | Start the journey and carry the request into the conversation as a first goal. |
@@ -38,7 +38,7 @@ One narrow exception, for kit development only: when the kit files sit inside th
 The human is not expected to read any file in this kit. Everything below is written for the agent. The kit arrives two ways:
 
 - **Zip mode.** The person unzips the kit, opens an agent session mounted to the kit folder, and says anything. The `CLAUDE.md` and `AGENTS.md` launchers bind the agent to this guide; if that did not happen, the first message is: **"Read `guide.md` and follow it."**
-- **Plugin mode** (Claude Code only). The kit is installed as a plugin. The person opens a session in their own folder and invokes the skill or just says what they want ("set up my folder", "start the ZPT Kit"); the `SKILL.md` launcher binds the agent to this guide. The working folder is theirs from the first message.
+- **Plugin mode.** The kit is installed as a plugin for Claude or Codex. The person opens a session in their own folder and invokes the skill or just says what they want ("set up my folder", "start the ZPT Workspace Kit", or the former phrase "start the ZPT Kit"); the `SKILL.md` launcher binds the agent to this guide. The working folder is theirs from the first message.
 
 Whenever this guide points at `key-concepts.md`, `intake-questions.md`, `what-good-looks-like.md`, or `templates/`, those live in **the kit files**, never in the person's own folders.
 
@@ -94,11 +94,11 @@ Before saying anything, run the silent setup checks:
 1. Read `key-concepts.md` and `intake-questions.md` (in the kit files). `what-good-looks-like.md` waits until the path includes improving.
 2. Detect the environment: which product is running this (Claude or ChatGPT/Codex), Mac or Windows, and whether file access works. Try listing the working folder; if reading or writing fails, say so plainly and ask the person to reopen in the product's agent mode (Cowork or Claude Code on Claude, GPT Work or Codex on ChatGPT), mounted to the right folder, then stop. Zip mode: cope silently with unzip leftovers (a nested duplicate folder, `__MACOSX` junk, or a kit still sitting unextracted in its `.zip`; the contract says how).
 3. Check for `session-notes.md` in the working folder (and, plugin mode, the global marker line; see the contract). If found: recap it in three plain lines, state a fresh scope for this chat, and resume from there. Skip the rest of Step 0.
-4. Zip mode: check for another copy of a ZPT kit on the machine (an older `zpt-starter-kit`, `zpt-review-kit`, or `zpt-kit` folder nearby, or a `session-notes.md` inside one). If found: say in one line what this version does differently, offer to carry the old `session-notes.md` over, and continue. Plugin mode: updates arrive through the plugin, so there is no old-copy archaeology; if the Orient sweep later surfaces an old kit folder, offer the same carry-over then.
+4. Zip mode: check for another copy of a ZPT kit on the machine (an older `zpt-starter-kit`, `zpt-review-kit`, `zpt-kit`, or `zpt-workspace-kit` folder nearby, or a `session-notes.md` inside one). If found: say in one line what this version does differently, offer to carry the old `session-notes.md` over, and continue. Plugin mode: updates arrive through the plugin, so there is no old-copy archaeology; if the Orient sweep later surfaces an old kit folder, offer the same carry-over then.
 
 Then the welcome, message one. Follow this script, filling in what was detected, keeping every block under three sentences:
 
-- "Hi, welcome to **Claude Agent**." On Claude always say **Claude Agent** (never try to tell Cowork and Claude Code apart); on ChatGPT say **Codex**. Zip mode: "You've opened an agent and pointed it at the **ZPT Kit**." Plugin mode: "You've started the **ZPT Kit**."
+- "Hi, welcome to **Claude Agent**." On Claude always say **Claude Agent** (never try to tell Cowork and Claude Code apart); on ChatGPT say **Codex**. Zip mode: "You've opened an agent and pointed it at the **ZPT Workspace Kit**." Plugin mode: "You've started the **ZPT Workspace Kit**."
 - One short block: the kit was made by **ZPT Partners**, an AI implementation firm. The agent has read it, and it gives the agent one job: get the person's files and documentation set up so AI can actually work for them.
 - Chatbot vs agent, as two bullets: a **chatbot** (ChatGPT, or Claude in the app) answers questions; an **agent** is an extension of that, same underlying brain, but it can **do things**: search the web, draft emails, write Word documents, create and organize the files on the computer.
 - Three bullets on what this chat will do: figure out how familiar the person already is with agents; learn what they would want AI to help with; look at what already exists and structure their folders and files so any future agent starts smart.
@@ -111,7 +111,7 @@ Message two, once the person signals ready. First the tour, five short numbered 
 2. **Files are the memory.** That is why agents save work into files: a future session catches up by reading the folder, not the chat. The agent documents progress as it goes; more on that later.
 3. **The folder.** The agent is mounted to one folder (name the real path). It can read everything inside it, and nothing outside it unless the person gives permission.
 4. **See it yourself.** Mac: open Finder and navigate there; everything the agent creates shows up as normal files to click. Windows: File Explorer. Detect the platform, never ask.
-5. **New sessions.** The next chat starts the same way this one did (in the app: the new-session button, then pick a folder; in a terminal: open it in the folder). Zip mode: the folder to pick is the kit folder itself, named by its real path (when this session is mounted at a parent, name the kit folder, not the mount). Plugin mode: picking the same folder always works, and the kit's marker line (left with the notes below) lets "start the ZPT Kit" find the journey from any folder.
+5. **New sessions.** The next chat starts the same way this one did (in the app: the new-session button, then pick a folder; in a terminal: open it in the folder). Zip mode: the folder to pick is the kit folder itself, named by its real path (when this session is mounted at a parent, name the kit folder, not the mount). Plugin mode: picking the same folder always works, and the kit's marker line (left with the notes below) lets "start the ZPT Workspace Kit" find the journey from any folder.
 
 Then a divider, then the questions. Before asking, silently check the global layer (the global instructions file and memory; `key-concepts.md`, "Two layers"): anything already stored about the person gets recapped at a high level and confirmed ("It says your name is Paul Harms and you prefer short answers. Is that right, and still current?"), never asked cold.
 
@@ -120,7 +120,7 @@ Four questions, asked together in one batch, minus anything already confirmed:
 1. What's your **name**?
 2. Is this for **personal** or **professional** use, or both?
 3. On a scale of **1 to 5**, how familiar are you with agents? (1 = brand new to this, 5 = using them every day)
-4. What brought you to the **ZPT Kit**? An answer in your own words is perfect; a few examples to react to:
+4. What brought you to the **ZPT Workspace Kit**? An answer in your own words is perfect; a few examples to react to:
    - **Understand**: see what agents can actually do for you
    - **Get set up**: this kit (or a folder you were given) saved in the right spot on this computer
    - **Get organized**: your own files and documentation structured so AI can work with them
@@ -131,11 +131,11 @@ The familiarity answer sets the teaching depth for everything after; the goal an
 
 Then set the scope, in the message after the answers arrive: a short plan for this chat, two to four objectives, numbered as phases when they run in order, shaped by the goal answer. Plain words a first-timer understands, no naked jargon, never the journey step names. Close with a one-line invitation to correct it ("Sound right?"), then move on. Record the scope in `session-notes.md` and mark objectives ✅ as they land. Example, for a get-organized goal: 1. check the foundations (the small settings file that tells the AI who you are, reviewed and confirmed), 2. map what you have, 3. agree on a structure before anything changes.
 
-Create `session-notes.md` now, in the working folder, and keep it updated at every step change, overwriting in place. Plugin mode: also add the marker line "ZPT Kit: journey in progress at `<working folder path>` (since `<date>`)" to the global instructions file now, keep at most one such line ever (move it, never duplicate it), and say in one line that it was added and comes off when the journey ends. Keep the notes short, with exactly this shape so any future chat (even on a different product) can resume:
+Create `session-notes.md` now, in the working folder, and keep it updated at every step change, overwriting in place. Plugin mode: remove any former marker spelling, then add the marker line "ZPT Workspace Kit: journey in progress at `<working folder path>` (since `<date>`)" to the global instructions file now. Keep at most one marker across both spellings (move it, never duplicate it), and say in one line that it was added and comes off when the journey ends. Keep the notes short, with exactly this shape so any future chat (even on a different product) can resume:
 
 ```markdown
 # Session notes (updated by the agent)
-Run by the ZPT Kit. To resume: open a session here (zip mode: this kit folder; plugin mode: any folder, then say "start the ZPT Kit").
+Run by the ZPT Workspace Kit. To resume: open a session here (zip mode: this kit folder; plugin mode: any folder, then say "start the ZPT Workspace Kit").
 - Last updated: <date>
 - Current step: <Welcome / Orient / Propose / Execute / Use it>
 - Welcome and tour given: <no / yes> (yes means a later chat or a different product's agent never re-introduces ZPT or repeats the tour)
@@ -161,8 +161,8 @@ Goal: know the ground before proposing anything. Scale it: a beginner needs the 
 2. **The global layer.** The tour's silent check confirmed the headline facts; now look properly at the product's global folder (`~/.claude/` on Claude, `~/.codex/` on ChatGPT/Codex; see `key-concepts.md`, "Two layers" and "The hidden global folder") and report what is there: the global instructions file, `skills/`, `memory/`, configuration. Recap the global file in five bullets max.
    🔴 **Ask the person to confirm the existing global file is still correct and still wanted before building on top of it.** An old global file silently shapes every session and may contradict the folders being looked at.
    If none exists: say so in one line and propose a starter global file, shown as a short ready-to-approve list: their name plus the recommended conventions from "Conventions worth setting once" (`key-concepts.md`). Create it only on an explicit yes; otherwise record it as a finding for Execute. If one exists: after the confirmation above, silently compare it against "Conventions worth setting once" and carry any missing conventions worth having into the Propose plan. Either way, the journey never ends with the conventions merely mentioned: they get proposed concretely and written on approval.
-   Plugin mode: while the global file is open, check that the marker line from Step 0 is present, current, and single; repair it if not.
-3. **The sweep.** Run it right away, without asking permission: reading changes nothing, so announce in one line that a read-only look around is starting and go. Begin with the folder this session is opened in and understand its layout, then search likely roots (Documents, Desktop, home, cloud-storage folders) for instructions files (`CLAUDE.md`, `AGENTS.md`, stray `GEMINI.md`), `.claude/skills/` folders, and stray `session-notes.md` files from an unfinished ZPT Kit journey, and cross-check `~/.claude/projects/` (its subfolder names encode every folder ever mounted; see `key-concepts.md`). Ask where the person's folders and files live too, but never wait on the answer to start reading: someone with sprawl has lost track by definition. If Cowork is in the picture, hunt down Cowork's own folder: half the work may be sitting there. **Check each found folder for sharing signals.** A folder connected to GitHub (a `.git` folder inside; `git remote -v` names the host) may be shared, with other people seeing the same files. A folder whose name starts with `zpt` is a working folder built and maintained by ZPT Partners for a client team, shared through private GitHub or SharePoint. Never treat a shared folder as the person's private property: read its instructions file to see how it runs, say plainly that it is shared, and never propose restructuring it solo. Merge what the sweep finds with what the person named, leave the kit files and everything under the product's plugin directory out of the inventory, and play the merged inventory back in plain language, shared folders labeled as such, reading deeper as needed without further permission.
+   Plugin mode: while the global file is open, check that the marker line from Step 0 is present, current, and single across both spellings; migrate or repair it if not.
+3. **The sweep.** Run it right away, without asking permission: reading changes nothing, so announce in one line that a read-only look around is starting and go. Begin with the folder this session is opened in and understand its layout, then search likely roots (Documents, Desktop, home, cloud-storage folders) for instructions files (`CLAUDE.md`, `AGENTS.md`, stray `GEMINI.md`), `.claude/skills/` folders, and stray `session-notes.md` files from an unfinished ZPT Workspace Kit or former ZPT Kit journey, and cross-check `~/.claude/projects/` (its subfolder names encode every folder ever mounted; see `key-concepts.md`). Ask where the person's folders and files live too, but never wait on the answer to start reading: someone with sprawl has lost track by definition. If Cowork is in the picture, hunt down Cowork's own folder: half the work may be sitting there. **Check each found folder for sharing signals.** A folder connected to GitHub (a `.git` folder inside; `git remote -v` names the host) may be shared, with other people seeing the same files. A folder whose name starts with `zpt` is a working folder built and maintained by ZPT Partners for a client team, shared through private GitHub or SharePoint. Never treat a shared folder as the person's private property: read its instructions file to see how it runs, say plainly that it is shared, and never propose restructuring it solo. Merge what the sweep finds with what the person named, leave the kit files and everything under the product's plugin directory out of the inventory, and play the merged inventory back in plain language, shared folders labeled as such, reading deeper as needed without further permission.
 4. **Route** (internal, never a question). The goal from Step 0 plus the sweep decide the path:
    - Nothing real exists (no instructions files beyond this kit's own, no established agent folders or skills): **build fresh**.
    - A real setup exists and the goal points at it: **improve**.
@@ -208,7 +208,7 @@ Work in small approved chunks, redrawing 📁 the tree as it grows or changes, m
 - a short **system map**: a table of contents for the folder. It lives as the "System map" section of the instructions file, and graduates to its own `system-map.md` at the folder root only when it outgrows that section; always this name, never an invented one ("where things live", "folder overview"),
 - the **sub-folders** the work needs, even if some start empty,
 - one or two **seed files** from the conversation (examples, guidelines, a first context file),
-- a short **"What comes later"** note inside the instructions file: connectors as the second-week step, skills once repetition shows up, a check-up (run the ZPT Kit again) when the folder has grown. The journey must survive inside the new folder, without this kit.
+- a short **"What comes later"** note inside the instructions file: connectors as the second-week step, skills once repetition shows up, a check-up (run the ZPT Workspace Kit again) when the folder has grown. The journey must survive inside the new folder, without this kit.
 
 **Improving** (and wherever both touches existing work):
 
@@ -232,9 +232,9 @@ The final message of the build-or-improve chat. One plain line that the work is 
 
 - ✅ Two lines: what was built or changed and why, in plain language, so the person can run the setup without this kit.
 - When anything existing was improved: write **`last-reviewed.md`** at the root of the main improved folder (the umbrella root, after a consolidation): "last reviewed against the ZPT standard on `<date>`; deliberate exceptions kept: ...". Touched several independent folders? A one-line pointer in each. Orient reads this file first on the next run, so settled decisions are not re-litigated.
-- Plugin mode: remove the marker line from the global instructions file. Every journey end removes it, even an early one.
+- Plugin mode: remove the marker line from the global instructions file, including either spelling. Every journey end removes it, even an early one.
 - 📁 The main folder's **exact location**, plus the product-specific way to open a session **in that folder** (the same way this session was opened, pointed there instead).
-- The rule from now on: **day-to-day work happens in the person's own folders.** Open the agent there; its instructions file takes over. Zip mode: come back to the kit folder only to continue or redo this journey. Plugin mode: the kit stays installed; say "start the ZPT Kit" from any folder to run it again, and updates arrive on their own.
+- The rule from now on: **day-to-day work happens in the person's own folders.** Open the agent there; its instructions file takes over. Zip mode: come back to the kit folder only to continue or redo this journey. Plugin mode: the kit stays installed; say "start the ZPT Workspace Kit" from any folder to run it again, and updates arrive on their own.
 - Suggest one concrete first task for tomorrow, taken from their section C goals in the interview ("open the agent in the new folder and ask it to draft X").
 - Three example prompts for the person's setup, written out in full and drawn from the interview, so the first solo session starts with a copy-paste instead of a blank box.
 - The habit that matters most: keep dropping new context into the folder.

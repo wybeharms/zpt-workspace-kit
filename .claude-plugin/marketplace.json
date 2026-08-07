@@ -1,24 +1,24 @@
 {
-  "name": "zpt-partners",
+  "name": "zpt-workspace",
   "owner": {
     "name": "ZPT Partners",
     "email": "wybe@zptpartners.com",
     "url": "https://zptpartners.com"
   },
-  "description": "Kits by ZPT Partners: guided agent journeys for Claude Code.",
+  "description": "Guided agent workspace setup and improvement by ZPT Partners.",
   "plugins": [
     {
-      "name": "zpt-kit",
-      "displayName": "ZPT Kit",
-      "source": "./plugin",
-      "description": "A guided journey that sets up or improves how your files and folders work with AI: it builds a first agent folder from scratch, improves an existing setup, or both, and teaches how agents work along the way. Changes nothing without your approval. Start it in any folder by saying \"start the ZPT Kit\".",
+      "name": "zpt-workspace-kit",
+      "displayName": "ZPT Workspace Kit",
+      "source": "./plugins/zpt-workspace-kit",
+      "description": "A guided journey that builds or improves an agent-ready workspace, teaches the key concepts in plain language, and changes nothing without approval.",
       "author": {
         "name": "ZPT Partners",
         "email": "wybe@zptpartners.com",
         "url": "https://zptpartners.com"
       },
       "homepage": "https://zptpartners.com",
-      "keywords": ["setup", "folders", "organization", "knowledge-management", "onboarding", "beginner"]
+      "keywords": ["workspace", "setup", "folders", "organization", "knowledge-management", "onboarding", "beginner"]
     }
   ]
 }
