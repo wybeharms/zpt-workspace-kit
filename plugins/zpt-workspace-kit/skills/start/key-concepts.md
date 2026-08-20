@@ -1,6 +1,6 @@
 # Key concepts (the agent teaches these as they come up)
 
-> Part of the **ZPT Workspace Kit** by ZPT Partners. The agent explains each idea below in plain language at the moment it becomes relevant: one 💡 at a time, with a small sketch in the chat where it helps, never a lecture. Never assume the person already knows any of this, and never explain what they clearly already know. Patterns specific to the improve path are marked **When improving:**.
+> Part of the **ZPT Workspace Kit** by ZPT Partners. The agent explains each idea below in plain language at the moment it becomes relevant: one 💡 at a time, with a small sketch in the chat where it helps, never a lecture. Never assume the person already knows any of this, and never explain what they clearly already know. The chosen ideas, examples, and pace must fit the person's knowledge, language, goals, and actual computer. Patterns specific to the improve path are marked **When improving:**.
 
 ## The ground floor: files and folders
 
@@ -59,6 +59,16 @@ your computer
 └── 📁 my-folder   ←   the agent lives here
 ```
 
+## Mapping the computer, with a choice
+
+A useful setup starts with a high-level picture of where work lives, but the person controls the evidence used to draw it.
+
+- **Read-only look approved:** inspect only folder names, relevant AI setup files, and sharing or backup signals within the agreed boundary. Do not open unrelated personal documents.
+- **Named folders only:** stay inside those exact locations and label everything else as not checked.
+- **No wider look:** ask for a pasted folder list, Finder or File Explorer screenshots, or a simple description. Draw the map from that and label it person-supplied. If no additional structure is shared, draw only the known working folder and mark everything else not checked.
+
+The person confirms the current map before a target structure is proposed. Never invent an unseen path or present an example tree as the person's actual computer.
+
 ## Folder-first
 
 Instead of treating AI as a throwaway chat (ask, answer, lose everything on close), you keep a folder that holds structured context about your work or life: who you know, what you are working on, your standards, your voice, examples of good output. You point the agent at the folder, it reads the folder first, and then it helps you as if it had worked with you for months. That is the whole idea this kit builds.
@@ -71,15 +81,25 @@ Nearly everything this kit builds or improves is a `.md` (markdown) file: ordina
 
 ## Two layers: global and local
 
-- **Local:** an instructions file inside a specific folder. Rules and context for that one project ("this folder is for client X, here is their tone, never share these notes").
-- **Global:** one instructions file that applies to **every** folder on the computer: your name, how you like to write, rules you never want to repeat.
+- **Local:** an instructions file inside a deliberate, bounded project or umbrella folder. Rules and context for that one area ("this folder is for client X, here is their tone, never share these notes").
+- **Global:** one computer-wide instructions file that applies to **every** folder: the person's name, preferred conversation and saved-file languages, stable communication and safety preferences, and a high-level map of where work lives.
 
 | Product | Local file (in the folder) | Global file |
 |---|---|---|
-| Claude | `CLAUDE.md` | `~/.claude/CLAUDE.md` |
-| ChatGPT / Codex | `AGENTS.md` | `~/.codex/AGENTS.md` |
+| Claude | `CLAUDE.md` | `CLAUDE.md` in the active Claude settings folder, normally `~/.claude/CLAUDE.md` |
+| ChatGPT / Codex | `AGENTS.md` | `AGENTS.md` in the active Codex home, normally `~/.codex/AGENTS.md` |
 
-The global layer saves repeating yourself; the local layer keeps each folder specific.
+The computer-wide layer prevents repetition; the local layer keeps each folder specific.
+
+### What belongs in the computer-wide file
+
+- Durable identity and preferred conversation and file language.
+- Stable communication, approval, safety, naming, and organization preferences.
+- A confirmed, high-level map of the actual computer, using platform-appropriate paths such as `~/work` on Mac or Linux and `%USERPROFILE%\Work` on Windows.
+- Privacy and sharing boundaries, plus a stable division of work between products when one exists.
+- Maintenance rules and durable sources of truth.
+
+Project rules, client details, temporary journey state, passwords, secrets, and passing task notes stay out. The file is a small operating manual for the person and computer, not a dumping ground.
 
 ### Conventions worth setting once, in the global file
 
@@ -91,7 +111,7 @@ Cross-cutting rules belong in the global file, set once. Good defaults to offer 
 - Sketch a folder tree or simple diagram in the chat before creating or restructuring anything.
 - Restate any irreversible task and confirm before running it.
 - Flag anything the person must do, decide, or provide with 🔴 on its own line, in bold.
-- Use relative paths inside files; never hardcode a path like `/Users/...`, so folders survive being moved or shared.
+- Use relative paths in portable or shared project files, so folders survive being moved. Platform-appropriate home-relative paths such as `~/work` on Mac or Linux and `%USERPROFILE%\Work` on Windows are allowed in the private computer-wide map when they describe this machine deliberately.
 - Use descriptive, lowercase, hyphenated filenames a non-technical person understands. Avoid `README.md`, `INDEX.md`, and the like.
 - A preferred date style (such as "May 8th, 2026"), or punctuation the agent should never use.
 
@@ -99,16 +119,18 @@ Cross-cutting rules belong in the global file, set once. Good defaults to offer 
 
 ## The hidden global folder (people always struggle to find this)
 
-The global settings live in a **hidden** folder in the home directory: `.claude` for Claude, `.codex` for ChatGPT/Codex.
+The computer-wide settings normally live in a **hidden** folder in the home directory: `.claude` for Claude, `.codex` for Codex. A configured `CLAUDE_CONFIG_DIR` or `CODEX_HOME` moves the corresponding folder, so the agent resolves the active location before proposing a file.
 
 - **Mac:** `~/.claude/` means `/Users/<your-name>/.claude/`. To see hidden folders in Finder, press **Cmd + Shift + . (period)**.
 - **Windows:** `%USERPROFILE%\.claude\` means `C:\Users\<your-name>\.claude\`. In File Explorer: **View, then Show, then Hidden items**.
 
-Inside Claude's `.claude`, worth one look: `CLAUDE.md` (global instructions), `skills/` (skills that work everywhere), `memory/` or a `projects/.../memory/` area (what the agent remembers), `settings.json` and `plugins/` (configuration, usually leave alone). ChatGPT's `.codex` similarly holds `AGENTS.md` plus configuration.
+Inside the active Claude settings folder, worth one look: `CLAUDE.md` (computer-wide instructions), `skills/` (skills that work everywhere), `memory/` or a `projects/.../memory/` area (what the agent remembers), `settings.json` and `plugins/` (configuration, usually leave alone). The active Codex home similarly holds `AGENTS.md` plus configuration. If a non-empty `AGENTS.override.md` exists there, it takes precedence and must be reviewed before changing `AGENTS.md`; the override is normally for a temporary global change.
+
+The normal defaults are `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md` on Mac or Linux, with `%USERPROFILE%\.claude\CLAUDE.md` and `%USERPROFILE%\.codex\AGENTS.md` on Windows. A home-root `CLAUDE.md` can act broadly through Claude's ancestor loading. A home-root `AGENTS.md` is misplaced and usually is not Codex's effective global file for repository work. Inspect either deliberately rather than copying the pattern.
 
 Most people have never opened this folder, so an old, forgotten global file can quietly shape every session. The agent opens it, recaps what is there in plain language, and asks whether it is still correct before relying on it.
 
-**When improving:** an old global file can even contradict the local folders being looked at, so the confirmation matters double. Bonus census trick: the subfolder names inside `~/.claude/projects/` encode every folder the person has ever mounted an agent in, which makes it a ready-made map of the sprawl worth cross-checking against what the person remembers.
+**When improving:** an old global file can even contradict the local folders being looked at, so the confirmation matters double. Bonus census trick: the subfolder names inside `projects/` in the active Claude settings folder encode every folder the person has ever mounted an agent in, which makes it a ready-made map of the sprawl worth cross-checking against what the person remembers.
 
 ## Where files end up: Cowork's own folder
 
@@ -158,7 +180,7 @@ This is the natural **second week** step: first the folder works, then it gets c
 A **skill** is a reusable task saved as a small instructions file, run on command ("draft my weekly update"). On Claude, a skill lives in two possible places:
 
 - **Project skill:** inside a folder, at `.claude/skills/<name>/SKILL.md`. Works only in that folder.
-- **Global skill:** at `~/.claude/skills/<name>/SKILL.md`. Works in every folder.
+- **Global skill:** under `skills/<name>/SKILL.md` in the active Claude settings folder. Works in every folder.
 
 The project skill wins when names collide. Put a skill globally when it should work everywhere (how you like emails written); keep it in the project when it is specific to that work. ChatGPT/Codex has its own way of saving reusable instructions; the agent running this kit can set that up when the need appears.
 

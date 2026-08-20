@@ -32,7 +32,7 @@ A workflow is an end-to-end process written down so anyone, or the agent, can ru
 
 ## Skill starter
 
-A skill is a reusable task the agent runs on command (Claude products; ChatGPT/Codex saves reusable instructions its own way). It lives in `.claude/skills/{{name}}/SKILL.md` (works in that folder only) or in `~/.claude/skills/{{name}}/SKILL.md` in the hidden global folder (works in every folder). A skill goes global when it should be available everywhere; it stays in the project when it is specific to that work. When the same skill name exists in both places, the project one wins. Either way it must start with YAML frontmatter.
+A skill is a reusable task the agent runs on command (Claude products; ChatGPT/Codex saves reusable instructions its own way). It lives in `.claude/skills/{{name}}/SKILL.md` (works in that folder only) or under `skills/{{name}}/SKILL.md` in the active Claude settings folder (works in every folder). A skill goes global when it should be available everywhere; it stays in the project when it is specific to that work. When the same skill name exists in both places, the project one wins. Either way it must start with YAML frontmatter.
 
 ```markdown
 ---

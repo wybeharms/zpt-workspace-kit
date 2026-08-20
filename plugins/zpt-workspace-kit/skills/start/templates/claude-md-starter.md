@@ -1,14 +1,9 @@
-# Instructions-file starter (CLAUDE.md / AGENTS.md)
+# Folder instructions starter (CLAUDE.md / AGENTS.md)
 
-Name the file for the product: **`CLAUDE.md`** on Claude, **`AGENTS.md`** on ChatGPT/Codex. Same content either way. Copy the block below, replace every `{{placeholder}}`, delete any section that does not apply. Keep it to about a page: an instructions file earns its length.
+Use this only inside a deliberate, bounded project or umbrella folder. Never place it directly in the home folder, Documents, Desktop, or the root of a cloud-storage service. Name the file for the product: **`CLAUDE.md`** on Claude, **`AGENTS.md`** on Codex. Copy the block below, replace every `{{placeholder}}`, and delete sections that do not apply. Keep cross-folder identity, language, communication, and safety preferences in the computer-wide file from `global-instructions-starter.md`.
 
 ```markdown
-# {{Folder or person name}}: instructions
-
-## Who works here
-
-{{Name}} is {{role or one-line description}}, who {{what they do}}. The person typing is usually {{Name}}; if someone else, they say so.
-The agent refers to the person by name. No "I" or "you" inside files.
+# {{Folder name}}: instructions
 
 ## What this folder is for
 
@@ -16,12 +11,8 @@ The agent refers to the person by name. No "I" or "you" inside files.
 
 ## How the agent works here
 
-- Keep answers short and to the point.
-- Discuss the approach before building. Ask questions in small batches, answered in one message. For any multi-step task, list the steps first, then work through them in order.
-- Sketch a folder tree or simple diagram in the chat before creating or restructuring anything.
-- Get approval before creating or changing files. Restate any irreversible task and confirm first.
-- Flag anything the person must do, decide, or provide with 🔴 on its own line, in bold.
-- Use relative paths only. Never write an absolute path like `/Users/...` into a file.
+- {{Folder-specific workflow, review step, or output requirement.}}
+- Use relative paths for references within this folder so the folder can move or be shared.
 
 ## System map
 
@@ -36,7 +27,13 @@ The agent refers to the person by name. No "I" or "you" inside files.
 
 ## Context
 
-{{Anything specific to this person or organization that the agent should know.}}
+{{Anything specific to this folder, project, organization, or collaborators that the agent should know.}}
+
+## What comes later
+
+{{Useful next step after the folder has been used, such as adding a connector, saving a repeated workflow as a skill, or rerunning the ZPT Workspace Kit for a check-up.}}
 ```
 
-> Cross-cutting rules that should apply to every folder (name, voice, standing conventions) belong in the **global** file, not repeated here. See `key-concepts.md`, "Conventions worth setting once".
+> Cross-folder rules belong once in the computer-wide file. This local file contains only this folder's purpose, map, context, rules, and exceptions.
+
+> If the computer-wide file was explicitly declined, offer a separately approved minimal local-only fallback for the identity, language, communication, and safety context this folder needs. Label that limitation and do not present it as a completed computer-wide foundation.

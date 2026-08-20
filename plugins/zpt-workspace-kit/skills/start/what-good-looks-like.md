@@ -1,27 +1,30 @@
 # What good looks like
 
-The standard a healthy agent setup is measured against. Read it whenever the path includes improving. The agent uses it twice: in Orient to judge what is already there, and in Propose to shape the target.
+The standard a healthy agent setup is measured against. Read the computer-wide standard on every normal journey. When the path includes improving, use the full file in Orient to judge what exists and in Propose to shape the target.
 
 ## A healthy setup at a glance
 
-- A clear **instructions file** (`CLAUDE.md` on Claude, `AGENTS.md` on ChatGPT/Codex) that says who the person is, what the work is, and the rules.
+- Clear **computer-wide and local instructions files** that work together: the computer-wide file says who the person is and captures durable preferences; each local file explains that folder's work, map, context, and exceptions.
 - A **folder structure** that matches the work, no bigger than it needs to be.
 - **Context files** that hold the business knowledge the agent needs to stay useful.
-- A **global layer** in the hidden global folder (`.claude` on Claude, `.codex` on ChatGPT/Codex) holding cross-cutting identity and rules, so they are not repeated in every folder.
+- A **computer-wide layer** in the active product settings folder, respecting `CLAUDE_CONFIG_DIR` or `CODEX_HOME` when configured, holding durable identity, both language preferences, cross-folder rules, and a high-level computer map.
+- A **confirmed current-state map** based only on an approved read-only look, information supplied by the person, or both, with the evidence source and unchecked areas labeled.
 - **Memory** that persists useful facts across sessions, indexed so it does not duplicate.
 - **Readable filenames** a non-technical teammate understands at a glance.
-- **Relative paths** everywhere, so the folder survives being moved or shared.
+- **Portable paths** in shared project files, with home-relative machine paths allowed only in the private computer-wide map when deliberate.
 - A few **conventions** that make the agent predictable.
 
-## The instructions file
+## The instructions files
 
-The agent reads it first every session. A good one covers:
+The agent reads the applicable layers at the start of a session. Together they cover:
 
-- **Who the person is** and what they do, so the agent does not answer as the wrong person.
+- **Who the person is** and what they do, stored once in the computer-wide file.
 - **What the work is** and what good output looks like.
 - **A system map**: what lives where and when to read it.
-- **Rules**: what the agent must always do and never do.
-- **Context**: anything specific to this person or organization.
+- **Rules**: durable rules in the computer-wide file, local rules and exceptions in the relevant folder.
+- **Context**: stable personal context computer-wide, with folder, project, organization, and collaborator context kept local.
+
+A local instructions file belongs inside a deliberate, bounded project or umbrella folder. Do not create one directly in the home folder, Documents, Desktop, or the root of a cloud-storage service.
 
 ## Folder structure
 
@@ -51,7 +54,21 @@ When the right move is to pull several scattered folders into one umbrella, do i
 
 ### The global layer
 
-A healthy setup uses the **hidden global folder** (`.claude` on Claude, `.codex` on ChatGPT/Codex) for cross-cutting identity and rules (the person's name, voice, standing rules) so they are not repeated in every local instructions file. A full review opens that folder and reports what is inside: the global instructions file, `skills/`, `memory/`, and configuration. If everything lives only in one local folder and nothing is global, if the same rules are copied across several local files, or if the person does not know the global folder exists, that is worth raising. `key-concepts.md` explains where it is on Mac and Windows.
+A healthy setup uses the active product settings folder for a small computer-wide operating manual. Claude uses `CLAUDE_CONFIG_DIR` when configured, otherwise `~/.claude` on Mac or Linux and `%USERPROFILE%\.claude` on Windows. Codex uses `CODEX_HOME` when configured, otherwise `~/.codex` on Mac or Linux and `%USERPROFILE%\.codex` on Windows. The durable filenames are `CLAUDE.md` and `AGENTS.md`; a non-empty Codex `AGENTS.override.md` takes precedence and is normally temporary. A home-root `CLAUDE.md` can act too broadly through Claude's ancestor loading, while a home-root `AGENTS.md` is misplaced and usually is not Codex's effective global file for repository work.
+
+A good computer-wide file passes every check below:
+
+- The exact destination is correct for the active product, including the Codex override check.
+- The person's durable identity and stated preferred conversation and saved-file languages are present.
+- Communication, approval, safety, file conventions, privacy, and sharing rules are clear and actionable.
+- The high-level computer map contains only confirmed locations and labels purpose, sharing, and backup or sync status.
+- Platform-appropriate home-relative paths are used for private machine locations, such as `~/work` on Mac or Linux and `%USERPROFILE%\Work` on Windows; hardcoded username paths are avoided unless deliberately required.
+- Project rules, client details, temporary journey state, secrets, and passing task notes are absent.
+- Cross-folder rules appear once here, not copied into local files, and no ancestor or local file contradicts them silently.
+- When both Claude and Codex are in use, shared identity, language, map, safety, and file rules agree across both computer-wide files; only genuine product-specific responsibilities differ.
+- No unresolved placeholders remain.
+
+A full review also reports relevant `skills/`, memory, and configuration without treating every hidden setting as something to change. After a write, reopen the file and check for unintended stray instruction files at broad roots. Then require a fresh neutral-folder session that confirms the exact computer-wide source, followed by a fresh target-folder session that confirms computer-wide and local layering. Claude can expose loaded `CLAUDE.md` paths through the product's memory view; Codex must identify whether `AGENTS.override.md` or `AGENTS.md` loaded. When either check cannot run, label the result **written, not yet verified**.
 
 ## Memory
 
@@ -70,7 +87,7 @@ What good looks like: one fact per note, no duplicates, an index that points rat
 
 Start with a strong instructions file and a few plain docs. Add workflows and skills only when a process has proven itself.
 
-**Where a skill lives matters.** A project skill (`.claude/skills/`) works only in that folder; a global skill (`~/.claude/skills/`) works everywhere. The agent resolves a skill name project-first, then global, then plugins, first match wins. So the same skill copied into several folders usually belongs in the global folder once, and a local skill can silently shadow a global one of the same name.
+**Where a skill lives matters.** A project skill (`.claude/skills/`) works only in that folder; a global skill under `skills/` in the active Claude settings folder works everywhere. The agent resolves a skill name project-first, then global, then plugins, first match wins. So the same skill copied into several folders usually belongs in the global folder once, and a local skill can silently shadow a global one of the same name.
 
 ## Naming
 
@@ -80,7 +97,7 @@ Start with a strong instructions file and a few plain docs. Add workflows and sk
 
 ## Paths
 
-- Relative only. Never write absolute `/Users/...` paths into a file. Folders move between machines, clones, and shared drives, and hardcoded paths break the moment they do.
+- Use relative paths inside portable or shared project files. In a private computer-wide map, platform-appropriate home-relative paths such as `~/work` on Mac or Linux and `%USERPROFILE%\Work` on Windows are allowed because they describe the actual machine without hardcoding a username. Avoid fully resolved username paths unless a machine-specific absolute path is deliberately required.
 
 ## Conventions worth having
 
@@ -92,7 +109,7 @@ These conventions are cross-cutting: they should hold in every folder, so the he
 - **Sketch before restructuring**: a folder tree or simple diagram in the chat before anything is created or moved.
 - **Confirm before executing**: restate a task and confirm before anything multi-step or irreversible.
 - **🔴 to flag what the person must do**, on its own line, in bold.
-- **Relative paths only** inside files.
+- **Portable paths in local files**, with home-relative paths allowed in the private computer-wide map.
 - **Descriptive, readable filenames**: no `README.md` or `INDEX.md` (see Naming).
 
 Personal writing preferences belong in the global file too, offered as examples rather than imposed: a preferred date style (such as "May 8th, 2026"), or punctuation the person never wants the agent to use. Project-specific rules (a client's confidentiality terms, a folder's output format) stay in that folder's local instructions file.
@@ -108,9 +125,12 @@ The test is intent and consistency: a deliberate, consistent mirror of how the o
 
 ## Signs a setup needs work
 
-- No instructions file, or one that never says who the person is.
-- An empty or unexamined global layer: nothing in the hidden global folder, or a global instructions file the person has never read.
+- No effective computer-wide or local instructions file, or the combined layers fail to identify the person and the work.
+- An empty, misplaced, or unexamined computer-wide layer, including a marker-only file or a stray `CLAUDE.md` or `AGENTS.md` at the home root.
+- A local instructions file placed directly at the home folder, Documents, Desktop, or a cloud-storage root instead of inside a bounded area.
+- A computer-wide file missing either stated language preference, containing temporary journey state, unresolved placeholders, secrets, or project-specific rules.
 - The same cross-cutting rules copied across several local instructions files instead of set once globally.
+- A computer map that uses invented paths, hides its evidence source, or presents unchecked areas as verified.
 - No memory at all (every session starts cold), or a memory store full of duplicates and stale facts.
 - The same skill duplicated into several folders, or a local skill shadowing a global one of the same name.
 - Skills and notes scattered with no map tying them together.

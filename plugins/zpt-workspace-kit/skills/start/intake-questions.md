@@ -6,7 +6,9 @@ How the agent uses this file:
 
 - **Small batches.** Up to five questions at once, answered in one message. Follow up on the interesting answers.
 - **Pick the right phrasing.** Step 0 already answered personal vs professional. Professional: use the work phrasings. Personal: use the personal ones. A student's "work" is school: classes, applications, sports, activities.
-- **Skip what is already answered.** Step 0 covered the tool, the platform, experience level, and the goal; the Orient sweep found the locations. When improving, the setup's own files answer a lot too; read before asking. Do not re-ask anything.
+- **Skip what is already answered.** Step 0 covered Guided or Direct, preferred conversation language, the wider-computer access boundary, the tool, the platform, experience level, and the goal. When improving, approved inspection or person-supplied material answers a lot too. Do not re-ask anything.
+- **Honor the map choice.** If wider access was declined, ask for a pasted folder list, screenshots, or a simple description instead. Never treat a declined look as a blocker or pressure the person to change the answer.
+- **Keep language precise.** Record the stated preferred conversation language and confirm the saved-file language for the computer-wide instructions file. Do not call either a native language unless the person explicitly did.
 - **Follow threads.** A good answer opens a better follow-up than the next scripted question.
 - **The person may always shrug.** "You decide" is a valid answer: pick a default, state it in one line, move on.
 - **Stop when there is enough** to draw a sensible structure (and, when improving, to judge the current setup against the standard). Conversation, not a form.
@@ -49,6 +51,7 @@ The sweep and the ground work read the files; these questions catch what files c
 - Anything the agent should never do?
 - Anything that must **never live in these folders**? (Passwords never. Also worth naming: medical, financial, and other people's private information; see `key-concepts.md`, "What never goes in the folder.")
 - Confidentiality: names, clients, or data that must stay inside the folder?
+- Should saved files use the same language as the conversation, or a different language?
 - Preferred tone, output formats, or naming conventions?
 
 ## F. Materials  *(helpful)*
@@ -57,4 +60,4 @@ The sweep and the ground work read the files; these questions catch what files c
 
 ---
 
-The goal, familiarity with agents, and personal vs professional are gauged in Step 0 of `guide.md`, and the setup locations come from the Orient sweep; none of that is asked here. When the answers are in: straight to Propose, show the structure unprompted.
+Guidance style, preferred conversation language, access boundary, goal, familiarity with agents, and personal versus professional use are captured in Step 0 of `guide.md`. The saved-file language is confirmed in section E. Setup locations come from the approved read-only look or material supplied by the person. None of that is asked here. When the answers are in: straight to Propose, show the structure unprompted.
