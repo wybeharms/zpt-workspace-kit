@@ -23,7 +23,7 @@ Where the agent mode lives:
 
 | Product | Chat | Agent mode |
 |---|---|---|
-| Claude | claude.ai, the Claude app | **Claude Code** (terminal or app) and **Cowork** (inside the Claude desktop app) |
+| Claude | claude.ai, the Claude app | **Claude Code** (terminal or app) and **Cowork** (the desktop app, claude.ai, the phone, and the Chrome side panel) |
 | ChatGPT | chatgpt.com, the ChatGPT app | **Codex** (terminal) and the app's work mode (**GPT Work**) |
 
 This kit needs the agent mode. If the AI says it cannot read files, the person is in plain chat: the fix is to reopen in the agent mode from the table above, mounted to the right folder.
@@ -197,7 +197,9 @@ By default, each chat forgets the last one. A healthy setup fixes this two ways:
 
 The discipline: one fact per note, check for an existing note before adding a new one (no duplicates), keep the index pointing rather than repeating. The agent offers to record durable facts as they come up, not passing chatter.
 
-**When improving:** a setup with no memory at all is a maturity gap worth naming; a memory store full of duplicates or stale facts is worth tidying.
+One thing that catches people out on Claude: memory follows the account rather than the tool, so an ordinary chat and an agent session share one store. A preference picked up in one turns up in the other. That is usually welcome, and it is worth saying plainly, because personal context from a private chat can surface in a work session.
+
+**When improving:** a setup with no memory at all is a maturity gap worth naming; a memory store full of duplicates or stale facts is worth tidying. If someone is puzzled that their chats "already know things", this shared store is the explanation.
 
 ## One area or many: umbrella vs separate folders
 
