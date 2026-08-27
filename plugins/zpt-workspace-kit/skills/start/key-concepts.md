@@ -159,9 +159,17 @@ Two gotchas:
 ## Keeping your work safe
 
 - A folder inside iCloud, OneDrive, Dropbox, or Google Drive is **already backed up**. For a first folder, that is enough. Confirm this instead of demanding tools the person does not have.
-- **Git** is a power tool for saving labeled versions of a folder and sharing it with others (think version history you control). Optional. A first folder does not need it; when the folder starts to matter, ask the agent to set it up and explain it then.
+- **Git and GitHub** are a power tool for saving labeled versions of a folder and sharing it with others. Optional. A first folder does not need it; when the folder starts to matter, ask the agent to set it up and explain it then.
 
-**When improving:** if the person already uses git, commit before changing anything. If not, a simple copy of the folder before the Execute step does the job; git can come later.
+**Explaining it, if and only if the person turns out to use it.** Two words do all the work, and the everyday comparison lands better than the technical one:
+
+- **Committing** is saving a named version, the way "Save As" keeps last Tuesday's draft of a Word document alongside today's. Nothing leaves the computer.
+- **Pushing** is sending those saved versions to the shared copy online, the way emailing the document or dropping it in a shared drive is what actually gets it to other people.
+- The catch worth naming: work that was committed but never pushed exists on one computer only. It looks saved and is not backed up.
+
+Never open this topic with someone who does not already use it, and never ask whether they do. The folder answers that: a folder under version control carries its own history, and the saved-remote address says whether a shared copy exists.
+
+**When improving:** where the folder already keeps version history, save a labeled version before changing anything. Otherwise a simple copy of the folder before the Execute step does the job; version control can come later.
 
 ## Connectors: when the agent reaches beyond the folder
 
