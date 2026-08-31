@@ -107,7 +107,7 @@ These conventions are cross-cutting: they should hold in every folder, so the he
 - **Short answers**: punchy and to the point, never an essay.
 - **Planning protocol**: discuss before building, ask questions in small batches, list steps first, get approval before implementing.
 - **Sketch before restructuring**: a folder tree or simple diagram in the chat before anything is created or moved.
-- **Confirm before executing**: restate a task and confirm before anything multi-step or irreversible.
+- **Confirm before executing**: restate a task and confirm before anything multi-step or irreversible. Each workflow doc also opens with its own gate section, because the more specific instruction wins at the point of use.
 - **🔴 to flag what the person must do**, on its own line, in bold.
 - **Portable paths in local files**, with home-relative paths allowed in the private computer-wide map.
 - **Descriptive, readable filenames**: no `README.md` or `INDEX.md` (see Naming).

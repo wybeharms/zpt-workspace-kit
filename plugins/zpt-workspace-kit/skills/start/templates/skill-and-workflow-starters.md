@@ -4,13 +4,19 @@ Use these in the Execute step (Step 3 of `guide.md`) when the work calls for a r
 
 ## Workflow starter
 
-A workflow is an end-to-end process written down so anyone, or the agent, can run it the same way. Save as `workflows/{{name}}/guide.md`.
+A workflow is an end-to-end process written down so anyone, or the agent, can run it the same way. Save as `workflows/{{name}}/guide.md`. Every workflow doc opens with its own gate section: a global "confirm before executing" rule is not enough, because at the point of use the more specific instruction wins.
 
 ```markdown
 # Workflow: {{name}}
 
 **What it does:** {{one line}}
 **When to run it:** {{trigger}}
+
+## Before the run starts
+
+1. Restate the task and confirm the inputs exist.
+2. Ask any open questions.
+3. Wait for the person's go, then begin.
 
 ## Inputs
 
