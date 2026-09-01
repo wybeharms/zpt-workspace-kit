@@ -12,7 +12,7 @@ A `CLAUDE.md` or `AGENTS.md` directly in the home folder is not the normal compu
 ```markdown
 # Computer-wide agent instructions
 
-This file applies across all folders on this computer. Instructions inside a specific folder add local context and exceptions.
+This file applies across all folders on this computer. Instructions inside a specific folder add local context and exceptions, and they load only when the session is in that folder, so this file names where they live.
 
 ## Person and language
 
@@ -43,9 +43,12 @@ This file applies across all folders on this computer. Instructions inside a spe
 
 ## Computer and workspace map
 
-| Location | Purpose | Private or shared | Backup or sync |
-|---|---|---|---|
-| `{{actual platform-appropriate home-relative path}}` | {{what belongs here}} | {{private / shared with whom}} | {{service or none}} |
+| Location | Purpose | Own instructions file | Private or shared | Backup or sync |
+|---|---|---|---|---|
+| `{{actual platform-appropriate home-relative path}}` | {{what belongs here}} | {{yes / no}} | {{private / shared with whom}} | {{service or none}} |
+| `{{~/work/{{project}}}}` | {{the project worked on most}} | yes | {{shared with the team}} | {{service or none}} |
+
+- A folder's own instructions file is not guaranteed to load when the session starts somewhere else. For work belonging to a folder above, open the session in that folder, or read its instructions file first and follow it.
 
 ## Privacy and sharing boundaries
 

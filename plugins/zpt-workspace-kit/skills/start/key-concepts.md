@@ -91,6 +91,8 @@ Nearly everything this kit builds or improves is a `.md` (markdown) file: ordina
 
 The computer-wide layer prevents repetition; the local layer keeps each folder specific.
 
+💡 **A local file only loads where the session is.** The computer-wide file loads every time. A folder's own instructions file loads when the session opens in that folder, and a file sitting below the session root is read only once the agent works with files there. Opening one level up, next to a project folder rather than inside it, is a normal and often deliberate choice (one session can then see two folders at once), but the project's rules are not live at the first message. That is why the computer-wide file names the work folders and says to read their instructions first.
+
 ### What belongs in the computer-wide file
 
 - Durable identity and preferred conversation and file language.

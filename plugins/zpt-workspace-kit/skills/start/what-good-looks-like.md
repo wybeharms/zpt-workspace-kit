@@ -5,6 +5,7 @@ The standard a healthy agent setup is measured against. Read the computer-wide s
 ## A healthy setup at a glance
 
 - Clear **computer-wide and local instructions files** that work together: the computer-wide file says who the person is and captures durable preferences; each local file explains that folder's work, map, context, and exceptions.
+- A computer-wide file that **names the work folders carrying their own instructions**, and says to open the session there or read that file first, because a local file does not load when the session starts elsewhere.
 - A **folder structure** that matches the work, no bigger than it needs to be.
 - **Context files** that hold the business knowledge the agent needs to stay useful.
 - A **computer-wide layer** in the active product settings folder, respecting `CLAUDE_CONFIG_DIR` or `CODEX_HOME` when configured, holding durable identity, both language preferences, cross-folder rules, and a high-level computer map.
@@ -16,7 +17,7 @@ The standard a healthy agent setup is measured against. Read the computer-wide s
 
 ## The instructions files
 
-The agent reads the applicable layers at the start of a session. Together they cover:
+The agent reads the applicable layers at the start of a session, and which layers apply depends on where the session opened. Together they cover:
 
 - **Who the person is** and what they do, stored once in the computer-wide file.
 - **What the work is** and what good output looks like.
