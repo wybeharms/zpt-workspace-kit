@@ -88,7 +88,7 @@ What good looks like: one fact per note, no duplicates, an index that points rat
 
 Start with a strong instructions file and a few plain docs. Add workflows and skills only when a process has proven itself.
 
-**Where a skill lives matters.** A project skill (`.claude/skills/`) works only in that folder; a global skill under `skills/` in the active Claude settings folder works everywhere. The agent resolves a skill name project-first, then global, then plugins, first match wins. So the same skill copied into several folders usually belongs in the global folder once, and a local skill can silently shadow a global one of the same name.
+**Where a skill lives matters.** A project skill (`.claude/skills/`) works only in that folder; a global skill under `skills/` in the active Claude settings folder works everywhere. When a global and a project skill share a name, Claude Code runs the global one. Plugin skills carry their plugin name in front, so they never clash. So the same skill copied into several folders usually belongs in the global folder once, and a global skill can silently shadow a project one of the same name.
 
 ## Naming
 
@@ -133,7 +133,7 @@ The test is intent and consistency: a deliberate, consistent mirror of how the o
 - The same cross-cutting rules copied across several local instructions files instead of set once globally.
 - A computer map that uses invented paths, hides its evidence source, or presents unchecked areas as verified.
 - No memory at all (every session starts cold), or a memory store full of duplicates and stale facts.
-- The same skill duplicated into several folders, or a local skill shadowing a global one of the same name.
+- The same skill duplicated into several folders, or a global skill shadowing a project one of the same name.
 - Skills and notes scattered with no map tying them together.
 - Duplicate or orphaned files.
 - Hardcoded `/Users/...` paths.

@@ -192,11 +192,11 @@ A **skill** is a reusable task saved as a small instructions file, run on comman
 - **Project skill:** inside a folder, at `.claude/skills/<name>/SKILL.md`. Works only in that folder.
 - **Global skill:** under `skills/<name>/SKILL.md` in the active Claude settings folder. Works in every folder.
 
-The project skill wins when names collide. Put a skill globally when it should work everywhere (how you like emails written); keep it in the project when it is specific to that work. ChatGPT/Codex has its own way of saving reusable instructions; the agent running this kit can set that up when the need appears.
+The global skill wins when names collide. Put a skill globally when it should work everywhere (how you like emails written); keep it in the project when it is specific to that work. ChatGPT/Codex has its own way of saving reusable instructions; the agent running this kit can set that up when the need appears.
 
 Skills come **after** the folder: first live with the setup, notice what repeats, then save it as a skill.
 
-**When improving:** watch for the same skill copied into several folders (it probably belongs in the global folder once) and for a local skill silently shadowing a global one of the same name.
+**When improving:** watch for the same skill copied into several folders (it probably belongs in the global folder once) and for a global skill silently shadowing a project one of the same name.
 
 ## Memory: how a setup remembers across sessions
 
